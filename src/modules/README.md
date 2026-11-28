@@ -8,6 +8,8 @@ Las carpetas se crean al empezar cada módulo.
 | `calendar/` — calendario semanal y recordatorios recurrentes | ✅ Implementado | `/calendario` |
 | `tasks/` — lista de tareas con categorías y fecha límite | ✅ Implementado | `/tareas` |
 | `budget/` — presupuesto semanal en MXN y gastos | ✅ Implementado | `/presupuesto` |
+| `shopping/` — lista de compras para el próximo mandado | ✅ Implementado | `/compras` |
+| `dashboard/` — vista general que integra los demás módulos | ✅ Implementado | `/` |
 | `recommendations/` — SI Recomendadora (reglas): comidas, organización semanal, lista de compras | ✅ Implementado | `/recomendaciones` |
 
 ## Estructura sugerida de un módulo

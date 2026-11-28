@@ -253,6 +253,37 @@ export type Database = {
         }
         Relationships: []
       }
+      /** Definida en supabase/shopping_items.sql */
+      shopping_items: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          quantity: string | null
+          category: string | null
+          is_purchased: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          name: string
+          quantity?: string | null
+          category?: string | null
+          is_purchased?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          quantity?: string | null
+          category?: string | null
+          is_purchased?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
       /** Definida en supabase/meal_plans.sql */
       meal_plans: {
         Row: {

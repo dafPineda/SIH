@@ -1,7 +1,8 @@
-import type { InputHTMLAttributes } from 'react'
+import type { ComponentProps } from 'react'
 import { cn } from '@/utils/cn'
 
-export function TextInput({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+/** Acepta `ref` (React 19) para poder enfocar el campo desde fuera. */
+export function TextInput({ className, ...props }: ComponentProps<'input'>) {
   return (
     <input
       className={cn(

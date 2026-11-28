@@ -68,6 +68,8 @@ La página inicial de la app las cuenta para confirmar que la conexión funciona
 
 Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
 
+**Para la Lista de compras** ejecuta también [supabase/shopping_items.sql](supabase/shopping_items.sql): crea la tabla `shopping_items` con RLS.
+
 ### Qué crea el script
 
 | Tabla | Contenido | Acceso |
@@ -80,6 +82,7 @@ Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
 | `expenses` | Gastos ligados a un presupuesto | Privado |
 | `recipes` | Catálogo de recetas | **Lectura pública**, sin escritura desde la app |
 | `meal_plans` | Plan semanal de comidas (desde `meal_plans.sql`) | Privado |
+| `shopping_items` | Lista de compras (desde `shopping_items.sql`) | Privado |
 
 También crea un **trigger** (`on_auth_user_created`) que genera automáticamente la fila en `profiles` cada vez que alguien se registra.
 
@@ -217,7 +220,7 @@ Políticas de este proyecto:
 | `events`, `reminders`, `tasks`, `budgets` | `user_id = auth.uid()` | ídem | ídem | ídem |
 | `expenses` | `user_id = auth.uid()` | ídem **y** el `budget_id` debe ser de un presupuesto propio | ídem | `user_id = auth.uid()` |
 | `recipes` | todos (`anon` y `authenticated`) | nadie | nadie | nadie |
-| `meal_plans` | `user_id = auth.uid()` | ídem | ídem | ídem |
+| `meal_plans`, `shopping_items` | `user_id = auth.uid()` | ídem | ídem | ídem |
 
 En la práctica:
 

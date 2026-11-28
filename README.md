@@ -8,7 +8,7 @@ Proyecto para el **Super Intelligence Hackathon (SIH)**.
 
 App web personal de organización. Agrupará, en módulos independientes, la agenda (eventos y recordatorios), una lista de pendientes, un presupuesto semanal con registro de gastos y recomendaciones de SI (super inteligencia), por ejemplo recetas según ese presupuesto.
 
-**Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`) y **Módulo 4: SI Recomendadora** (`/recomendaciones`). El resto de los módulos está pendiente.
+**Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`), **Módulo 4: SI Recomendadora** (`/recomendaciones`), **Módulo 5: Dashboard** (`/`) y **Lista de compras** (`/compras`). El resto de los módulos está pendiente.
 
 > En desarrollo, la app inicia sesión con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-solo-desarrollo)).
 
@@ -83,7 +83,6 @@ Define estas variables en un archivo `.env` en la raíz del proyecto (plantilla:
 │   │   └── AppShell.tsx      # Barra lateral + contenido (responsive)
 │   ├── modules/              # Una carpeta por funcionalidad (ver modules/README.md)
 │   ├── pages/
-│   │   ├── HomePage.tsx              # Vista general (provisional)
 │   │   ├── ConnectionStatusPage.tsx  # /estado  — verificación de Supabase
 │   │   ├── DesignSystemPage.tsx      # /diseno  — muestra de componentes y colores
 │   │   └── NotFoundPage.tsx
@@ -124,3 +123,37 @@ Las carpetas de cada módulo (`modules/calendar`, `modules/tasks`, etc.) se crea
 - Cada módulo es independiente y solo expone lo que exporta su `index.ts`.
 - Las consultas a Supabase viven en servicios, no dentro de los componentes.
 - Si se modifica `supabase/schema.sql`, también hay que actualizar `src/types/database.ts`.
+
+## Despliegue en Vercel
+
+El proyecto ya está listo para Vercel: es una app estática de Vite y [vercel.json](vercel.json) redirige todas las rutas a `index.html`, así que `/calendario`, `/tareas`, etc. funcionan al abrirlas directamente o al recargar.
+
+### Antes de desplegar
+
+1. En Supabase deben estar ejecutados `schema.sql`, `meal_plans.sql`, `seed_recipes.sql` y `shopping_items.sql` (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md)).
+2. `npm run build` debe terminar sin errores en local.
+3. El código debe estar en GitHub (la rama que quieran publicar).
+
+### Pasos
+
+1. Entra a <https://vercel.com/new> e importa el repositorio de GitHub.
+2. Vercel detecta **Vite** automáticamente. Verifica:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Install Command:** `npm install`
+3. En **Environment Variables** agrega (para *Production* y *Preview*):
+
+   | Variable | Valor |
+   |---|---|
+   | `VITE_SUPABASE_URL` | Project URL de Supabase (`https://xxxx.supabase.co`) |
+   | `VITE_SUPABASE_ANON_KEY` | Publishable key (`sb_publishable_...`) o anon key heredada |
+
+4. Pulsa **Deploy**.
+
+### Importante
+
+- **No** agregues `VITE_DEV_USER_EMAIL` / `VITE_DEV_USER_PASSWORD` ni ninguna *secret* / `service_role` key. Las variables `VITE_` quedan dentro del JavaScript público.
+- Las variables `VITE_` se insertan al **compilar**: si cambias una en Vercel, vuelve a desplegar (**Deployments → ⋯ → Redeploy**).
+- Vercel publica como *Production* la rama configurada en **Settings → Git → Production Branch** (por defecto `main`). Las demás ramas (p. ej. `kyra`) generan despliegues de *Preview* con su propia URL.
+- Vercel usa Node 22 por defecto, compatible con Vite 8 (requiere Node 20.19+).
+- **Sesión en producción:** el inicio de sesión automático con el usuario de prueba solo funciona con `npm run dev`. En el sitio publicado, los módulos con datos privados muestran «Inicia sesión…» hasta que se agregue un método de acceso (pendiente de decidir).
