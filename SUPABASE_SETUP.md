@@ -61,6 +61,13 @@ Pero `CREATE TABLE IF NOT EXISTS` **no modifica** tablas existentes: si después
 **Opcional (recomendado):** repite el proceso con [supabase/seed.sql](supabase/seed.sql), que inserta 3 recetas de prueba.
 La página inicial de la app las cuenta para confirmar que la conexión funciona.
 
+**Para la SI Recomendadora (Módulo 4)** ejecuta además, en este orden:
+
+1. [supabase/meal_plans.sql](supabase/meal_plans.sql): crea la tabla `meal_plans` (plan semanal de comidas) con RLS.
+2. [supabase/seed_recipes.sql](supabase/seed_recipes.sql): agrega 21 recetas de ejemplo. Sus costos son **estimaciones**, no precios reales.
+
+Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
+
 ### Qué crea el script
 
 | Tabla | Contenido | Acceso |
@@ -72,6 +79,7 @@ La página inicial de la app las cuenta para confirmar que la conexión funciona
 | `budgets` | Presupuesto semanal (uno por usuario y semana) | Privado |
 | `expenses` | Gastos ligados a un presupuesto | Privado |
 | `recipes` | Catálogo de recetas | **Lectura pública**, sin escritura desde la app |
+| `meal_plans` | Plan semanal de comidas (desde `meal_plans.sql`) | Privado |
 
 También crea un **trigger** (`on_auth_user_created`) que genera automáticamente la fila en `profiles` cada vez que alguien se registra.
 
@@ -209,6 +217,7 @@ Políticas de este proyecto:
 | `events`, `reminders`, `tasks`, `budgets` | `user_id = auth.uid()` | ídem | ídem | ídem |
 | `expenses` | `user_id = auth.uid()` | ídem **y** el `budget_id` debe ser de un presupuesto propio | ídem | `user_id = auth.uid()` |
 | `recipes` | todos (`anon` y `authenticated`) | nadie | nadie | nadie |
+| `meal_plans` | `user_id = auth.uid()` | ídem | ídem | ídem |
 
 En la práctica:
 

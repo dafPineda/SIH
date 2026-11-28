@@ -253,6 +253,51 @@ export type Database = {
         }
         Relationships: []
       }
+      /** Definida en supabase/meal_plans.sql */
+      meal_plans: {
+        Row: {
+          id: string
+          user_id: string
+          recipe_id: string
+          plan_date: string
+          meal_type: 'desayuno' | 'comida' | 'cena'
+          servings: number
+          estimated_cost: number
+          reason: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          recipe_id: string
+          plan_date: string
+          meal_type: 'desayuno' | 'comida' | 'cena'
+          servings: number
+          estimated_cost?: number
+          reason?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          recipe_id?: string
+          plan_date?: string
+          meal_type?: 'desayuno' | 'comida' | 'cena'
+          servings?: number
+          estimated_cost?: number
+          reason?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'meal_plans_recipe_id_fkey'
+            columns: ['recipe_id']
+            isOneToOne: false
+            referencedRelation: 'recipes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: { [_ in never]: never }
     Functions: { [_ in never]: never }

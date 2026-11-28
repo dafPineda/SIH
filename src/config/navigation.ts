@@ -5,6 +5,7 @@ import {
   ListChecks,
   Palette,
   ShoppingBasket,
+  Sparkles,
   UtensilsCrossed,
   Wallet,
   type LucideIcon,
@@ -35,10 +36,11 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { label: 'Vista general', to: '/', icon: LayoutDashboard },
       { label: 'Calendario', to: '/calendario', icon: CalendarDays },
-      { label: 'Tareas y rutinas', to: '/tareas', icon: ListChecks, comingSoon: true },
+      { label: 'Tareas y rutinas', to: '/tareas', icon: ListChecks },
       { label: 'Lista de compras', to: '/compras', icon: ShoppingBasket, comingSoon: true },
       { label: 'Menú semanal', to: '/menu', icon: UtensilsCrossed, comingSoon: true },
-      { label: 'Presupuesto', to: '/presupuesto', icon: Wallet, comingSoon: true },
+      { label: 'Presupuesto', to: '/presupuesto', icon: Wallet },
+      { label: 'SI Recomendadora', to: '/recomendaciones', icon: Sparkles },
     ],
   },
   {

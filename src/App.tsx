@@ -1,6 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from '@/layouts/AppShell'
+import { BudgetPage } from '@/modules/budget'
 import { CalendarPage } from '@/modules/calendar'
+import { RecommendationsPage } from '@/modules/recommendations'
+import { TasksPage } from '@/modules/tasks'
 import { ConnectionStatusPage } from '@/pages/ConnectionStatusPage'
 import { DesignSystemPage } from '@/pages/DesignSystemPage'
 import { HomePage } from '@/pages/HomePage'
@@ -17,6 +20,9 @@ export default function App() {
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />
             <Route path="calendario" element={<CalendarPage />} />
+            <Route path="tareas" element={<TasksPage />} />
+            <Route path="presupuesto" element={<BudgetPage />} />
+            <Route path="recomendaciones" element={<RecommendationsPage />} />
             <Route path="estado" element={<ConnectionStatusPage />} />
             <Route path="diseno" element={<DesignSystemPage />} />
             <Route path="*" element={<NotFoundPage />} />

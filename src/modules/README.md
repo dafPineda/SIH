@@ -6,7 +6,9 @@ Las carpetas se crean al empezar cada módulo.
 | Módulo | Estado | Ruta |
 |---|---|---|
 | `calendar/` — calendario semanal y recordatorios recurrentes | ✅ Implementado | `/calendario` |
-| `tasks/`, `budget/`, `recommendations/`… | Pendiente | — |
+| `tasks/` — lista de tareas con categorías y fecha límite | ✅ Implementado | `/tareas` |
+| `budget/` — presupuesto semanal en MXN y gastos | ✅ Implementado | `/presupuesto` |
+| `recommendations/` — SI Recomendadora (reglas): comidas, organización semanal, lista de compras | ✅ Implementado | `/recomendaciones` |
 
 ## Estructura sugerida de un módulo
 

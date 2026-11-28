@@ -8,7 +8,7 @@ Proyecto para el **Super Intelligence Hackathon (SIH)**.
 
 App web personal de organización. Agrupará, en módulos independientes, la agenda (eventos y recordatorios), una lista de pendientes, un presupuesto semanal con registro de gastos y recomendaciones de SI (super inteligencia), por ejemplo recetas según ese presupuesto.
 
-**Estado actual:** base técnica, sistema de diseño y **Módulo 1: Calendario y recordatorios** (`/calendario`). El resto de los módulos está pendiente.
+**Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`) y **Módulo 4: SI Recomendadora** (`/recomendaciones`). El resto de los módulos está pendiente.
 
 > En desarrollo, la app inicia sesión con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-solo-desarrollo)).
 
