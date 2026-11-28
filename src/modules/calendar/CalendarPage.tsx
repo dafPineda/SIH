@@ -1,8 +1,9 @@
 import { Bell, CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { SessionNotice } from '@/components/layout/SessionNotice'
 import { Badge, Button, Card, CardHeader, ConfirmDialog, IconButton, InlineAlert, Spinner } from '@/components/ui'
-import { useAuth, type AuthState } from '@/hooks/useAuth'
+import { useAuth } from '@/hooks/useAuth'
 import { getErrorMessage } from '@/services/supabase'
 import { EventFormModal, type EventFormTarget } from './components/EventFormModal'
 import { ReminderFormModal, type ReminderFormTarget } from './components/ReminderFormModal'
@@ -85,7 +86,7 @@ export function CalendarPage() {
       />
 
       {auth.status === 'loading' && <Spinner label="Iniciando sesión…" />}
-      {auth.status === 'signed-out' && <SignedOutNotice auth={auth} />}
+      {auth.status === 'signed-out' && <SessionNotice auth={auth} feature="el calendario" />}
 
       {signedIn && (
         <div className="space-y-5">
@@ -196,33 +197,4 @@ export function CalendarPage() {
       />
     </>
   )
-}
-
-function SignedOutNotice({ auth }: { auth: Extract<AuthState, { status: 'signed-out' }> }) {
-  switch (auth.reason) {
-    case 'missing-env':
-      return (
-        <InlineAlert tone="warning" title="Supabase no está configurado">
-          Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en el archivo .env.
-        </InlineAlert>
-      )
-    case 'no-credentials':
-      return (
-        <InlineAlert tone="warning" title="Falta el usuario de prueba">
-          Agrega VITE_DEV_USER_EMAIL y VITE_DEV_USER_PASSWORD al archivo .env y reinicia «npm run dev». Instrucciones en SUPABASE_SETUP.md.
-        </InlineAlert>
-      )
-    case 'error':
-      return (
-        <InlineAlert tone="error" title="No se pudo iniciar sesión con el usuario de prueba">
-          {auth.message} Revisa el correo y la contraseña en .env y que el usuario esté confirmado en Supabase.
-        </InlineAlert>
-      )
-    case 'production':
-      return (
-        <InlineAlert tone="info" title="Inicia sesión para usar el calendario">
-          El acceso con cuenta se agregará en una etapa posterior.
-        </InlineAlert>
-      )
-  }
 }

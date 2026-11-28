@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { SessionNotice } from '@/components/layout/SessionNotice'
 import { Spinner } from '@/components/ui'
-import { useAuth } from '@/hooks/useAuth'
+import { displayName, useAuth } from '@/hooks/useAuth'
 import { formatLongDate, greetingFor } from '@/utils/date'
 import { BudgetCard } from './components/BudgetCard'
 import { RemindersCard } from './components/RemindersCard'
@@ -42,7 +42,7 @@ export function DashboardPage() {
             {formatLongDate(now)}
           </>
         }
-        title={greetingFor(now)}
+        title={auth.status === 'signed-in' ? `${greetingFor(now)}, ${displayName(auth.user).split(' ')[0]}` : greetingFor(now)}
         description="Aquí tienes el resumen tranquilo de lo que sucede hoy."
       />
 

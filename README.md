@@ -10,7 +10,7 @@ App web personal de organización. Agrupará, en módulos independientes, la age
 
 **Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`), **Módulo 4: SI Recomendadora** (`/recomendaciones`), **Módulo 5: Dashboard** (`/`), **Lista de compras** (`/compras`) y **Menú semanal** (`/menu`). El resto de los módulos está pendiente.
 
-> En desarrollo, la app inicia sesión con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-solo-desarrollo)).
+> La app requiere cuenta: inicio de sesión en `/login` y registro en `/registro`. En desarrollo hay un botón opcional para entrar con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-opcional-solo-desarrollo)).
 
 ## Tecnologías
 
@@ -156,4 +156,4 @@ El proyecto ya está listo para Vercel: es una app estática de Vite y [vercel.j
 - Las variables `VITE_` se insertan al **compilar**: si cambias una en Vercel, vuelve a desplegar (**Deployments → ⋯ → Redeploy**).
 - Vercel publica como *Production* la rama configurada en **Settings → Git → Production Branch** (por defecto `main`). Las demás ramas (p. ej. `kyra`) generan despliegues de *Preview* con su propia URL.
 - Vercel usa Node 22 por defecto, compatible con Vite 8 (requiere Node 20.19+).
-- **Sesión en producción:** el inicio de sesión automático con el usuario de prueba solo funciona con `npm run dev`. En el sitio publicado, los módulos con datos privados muestran «Inicia sesión…» hasta que se agregue un método de acceso (pendiente de decidir).
+- **Cuentas de usuario:** la app tiene inicio de sesión, registro y cierre de sesión. Antes de publicar, en Supabase → **Authentication → URL Configuration** pon la URL de Vercel como **Site URL** y agrégala en **Redirect URLs** (`https://TU-APP.vercel.app/**`); de lo contrario, el enlace del correo de confirmación no regresa a la app. Revisa también el envío de correos (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#autenticación-urls-y-correos-de-confirmación)).

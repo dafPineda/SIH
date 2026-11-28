@@ -110,10 +110,10 @@ VITE_SUPABASE_ANON_KEY=sb_publishable_xxxxxxxxxxxxxxxx
 - `.env` ya está en `.gitignore`. Solo `.env.example` (sin valores reales) se sube a GitHub.
 - Para Vercel, más adelante: **Project → Settings → Environment Variables**, con los mismos dos nombres.
 
-### Usuario de prueba (solo desarrollo)
+### Usuario de prueba (opcional, solo desarrollo)
 
-La app todavía no tiene pantalla de inicio de sesión, pero las tablas privadas (eventos, recordatorios…) exigen una sesión por RLS.
-Con `npm run dev`, la app inicia sesión automáticamente con un usuario de prueba:
+La app tiene inicio de sesión (`/login`) y registro (`/registro`). Para no escribir credenciales en cada prueba,
+con `npm run dev` la pantalla de login muestra el botón **Entrar con usuario de prueba**:
 
 1. Dashboard → **Authentication → Users → Add user → Create new user**.
 2. Escribe un correo y una contraseña **solo para pruebas** (no reutilices una contraseña real) y marca **Auto Confirm User**.
@@ -128,7 +128,22 @@ Con `npm run dev`, la app inicia sesión automáticamente con un usuario de prue
 
 - Estas dos variables **solo se usan en desarrollo**: el build de producción (`npm run build`) no las incluye. No las configures en Vercel.
 - Todo el equipo puede usar el mismo usuario de prueba; en ese caso todos verán los mismos datos.
-- Cuando exista la pantalla de login, este mecanismo se elimina.
+- Si no defines estas variables, el botón no aparece y se entra con una cuenta normal.
+
+### Autenticación: URLs y correos de confirmación
+
+Al crear una cuenta, Supabase envía un correo de confirmación (opción **Confirm email**, activa por defecto).
+El enlace del correo regresa a la app y la sesión se inicia sola.
+
+1. **Authentication → URL Configuration**:
+   - **Site URL:** la URL principal de la app (en local `http://localhost:5173`; al publicar, la de Vercel).
+   - **Redirect URLs:** agrega `http://localhost:5173/**` y, al publicar, `https://TU-APP.vercel.app/**`.
+     Si falta, el enlace de confirmación lleva a la Site URL en vez de a la app.
+2. **Correos:** el servidor de correo incluido en Supabase tiene un límite bajo de envíos por hora y, según la
+   configuración de tu proyecto, puede entregar solo a direcciones del equipo. Para usuarios reales configura un
+   SMTP propio en **Authentication → Emails → SMTP Settings** (p. ej. Resend, Brevo o SendGrid).
+3. Para una **demo** sin correo, puedes desactivar **Authentication → Sign In / Providers → Email → Confirm email**:
+   las cuentas nuevas entran de inmediato (la app ya contempla ambos casos).
 
 ---
 

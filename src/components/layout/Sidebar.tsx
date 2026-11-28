@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { APP_NAME, APP_TAGLINE } from '@/config/app'
 import { NAVIGATION, type NavItem } from '@/config/navigation'
 import { cn } from '@/utils/cn'
+import { UserMenu } from './UserMenu'
 
 /**
  * Barra lateral verde azulado. Se usa fija en escritorio y dentro del panel
@@ -35,6 +36,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ))}
       </nav>
+
+      <UserMenu />
     </div>
   )
 }
