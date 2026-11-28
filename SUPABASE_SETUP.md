@@ -68,6 +68,8 @@ La página inicial de la app las cuenta para confirmar que la conexión funciona
 
 Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
 
+**Para el Menú semanal** ejecuta también [supabase/meal_plans_custom.sql](supabase/meal_plans_custom.sql) (después de `meal_plans.sql`): permite platillos propios con su tiempo. No borra datos.
+
 **Para la Lista de compras** ejecuta también [supabase/shopping_items.sql](supabase/shopping_items.sql): crea la tabla `shopping_items` con RLS.
 
 ### Qué crea el script

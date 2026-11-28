@@ -3,6 +3,7 @@ import { AppShell } from '@/layouts/AppShell'
 import { BudgetPage } from '@/modules/budget'
 import { CalendarPage } from '@/modules/calendar'
 import { DashboardPage } from '@/modules/dashboard'
+import { MenuPage } from '@/modules/menu'
 import { RecommendationsPage } from '@/modules/recommendations'
 import { ShoppingListPage } from '@/modules/shopping'
 import { TasksPage } from '@/modules/tasks'
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="calendario" element={<CalendarPage />} />
             <Route path="tareas" element={<TasksPage />} />
             <Route path="compras" element={<ShoppingListPage />} />
+            <Route path="menu" element={<MenuPage />} />
             <Route path="presupuesto" element={<BudgetPage />} />
             <Route path="recomendaciones" element={<RecommendationsPage />} />
             <Route path="estado" element={<ConnectionStatusPage />} />

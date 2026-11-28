@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getBudgetForWeek, listExpenses, summarize, type BudgetSummary } from '@/modules/budget'
 import { listEventsBetween, listReminders, type CalendarEvent, type Reminder } from '@/modules/calendar'
 import { listMealPlans, listRecipes } from '@/modules/recommendations'
+import { listShoppingItems, type ShoppingListItem } from '@/modules/shopping'
 import { listTasks, type Task } from '@/modules/tasks'
 import { getErrorMessage, ServiceError } from '@/services/supabase'
 
@@ -63,9 +64,19 @@ async function loadTodayMeals({ today }: DashboardDates): Promise<TodayMeal[] | 
   try {
     const [plans, recipes] = await Promise.all([listMealPlans(today, today), listRecipes()])
     const names = new Map(recipes.map((r) => [r.id, r.name]))
-    return plans.map((p) => ({ mealType: p.meal_type, recipeName: names.get(p.recipe_id) ?? 'Receta' }))
+    return plans.map((p) => ({ mealType: p.meal_type, recipeName: p.custom_name ?? (p.recipe_id ? names.get(p.recipe_id) : undefined) ?? 'Comida' }))
   } catch (err) {
     // Si aún no se creó la tabla meal_plans, la tarjeta de SI sigue funcionando como acceso.
+    if (err instanceof ServiceError && (err.code === 'PGRST205' || err.code === '42P01')) return 'unavailable'
+    throw err
+  }
+}
+
+/** Artículos pendientes de la lista de compras ('unavailable' si aún no existe la tabla). */
+async function loadShopping(): Promise<ShoppingListItem[] | 'unavailable'> {
+  try {
+    return (await listShoppingItems()).filter((i) => !i.is_purchased)
+  } catch (err) {
     if (err instanceof ServiceError && (err.code === 'PGRST205' || err.code === '42P01')) return 'unavailable'
     throw err
   }
@@ -91,6 +102,7 @@ export function useDashboardData(dates: DashboardDates, enabled: boolean) {
     tasks: useSection(loadTasks, dates, enabled, reloadKey),
     budget: useSection(loadBudget, dates, enabled, reloadKey),
     meals: useSection(loadTodayMeals, dates, enabled, reloadKey),
+    shopping: useSection(loadShopping, dates, enabled, reloadKey),
     reload: () => setReloadKey((k) => k + 1),
   }
 }

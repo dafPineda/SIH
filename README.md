@@ -8,7 +8,7 @@ Proyecto para el **Super Intelligence Hackathon (SIH)**.
 
 App web personal de organización. Agrupará, en módulos independientes, la agenda (eventos y recordatorios), una lista de pendientes, un presupuesto semanal con registro de gastos y recomendaciones de SI (super inteligencia), por ejemplo recetas según ese presupuesto.
 
-**Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`), **Módulo 4: SI Recomendadora** (`/recomendaciones`), **Módulo 5: Dashboard** (`/`) y **Lista de compras** (`/compras`). El resto de los módulos está pendiente.
+**Estado actual:** base técnica, sistema de diseño, **Módulo 1: Calendario y recordatorios** (`/calendario`), **Módulo 2: Tareas** (`/tareas`), **Módulo 3: Presupuesto semanal** (`/presupuesto`), **Módulo 4: SI Recomendadora** (`/recomendaciones`), **Módulo 5: Dashboard** (`/`), **Lista de compras** (`/compras`) y **Menú semanal** (`/menu`). El resto de los módulos está pendiente.
 
 > En desarrollo, la app inicia sesión con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-solo-desarrollo)).
 
@@ -130,7 +130,7 @@ El proyecto ya está listo para Vercel: es una app estática de Vite y [vercel.j
 
 ### Antes de desplegar
 
-1. En Supabase deben estar ejecutados `schema.sql`, `meal_plans.sql`, `seed_recipes.sql` y `shopping_items.sql` (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md)).
+1. En Supabase deben estar ejecutados `schema.sql`, `meal_plans.sql`, `meal_plans_custom.sql`, `seed_recipes.sql` y `shopping_items.sql` (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md)).
 2. `npm run build` debe terminar sin errores en local.
 3. El código debe estar en GitHub (la rama que quieran publicar).
 

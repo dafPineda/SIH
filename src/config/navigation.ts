@@ -38,7 +38,7 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Calendario', to: '/calendario', icon: CalendarDays },
       { label: 'Tareas y rutinas', to: '/tareas', icon: ListChecks },
       { label: 'Lista de compras', to: '/compras', icon: ShoppingBasket },
-      { label: 'Menú semanal', to: '/menu', icon: UtensilsCrossed, comingSoon: true },
+      { label: 'Menú semanal', to: '/menu', icon: UtensilsCrossed },
       { label: 'Presupuesto', to: '/presupuesto', icon: Wallet },
       { label: 'SI Recomendadora', to: '/recomendaciones', icon: Sparkles },
     ],

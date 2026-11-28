@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { formatLongDate, greetingFor } from '@/utils/date'
 import { BudgetCard } from './components/BudgetCard'
 import { RemindersCard } from './components/RemindersCard'
+import { ShoppingCard } from './components/ShoppingCard'
 import { SiCard } from './components/SiCard'
 import { TodayTasksCard } from './components/TodayTasksCard'
 import { UpcomingEventsCard } from './components/UpcomingEventsCard'
@@ -30,7 +31,7 @@ export function DashboardPage() {
   const tomorrow = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))
   const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
 
-  const { events, reminders, tasks, budget, meals, reload } = useDashboardData(dates, signedIn)
+  const { events, reminders, tasks, budget, meals, shopping, reload } = useDashboardData(dates, signedIn)
 
   return (
     <>
@@ -53,7 +54,10 @@ export function DashboardPage() {
           <SiCard meals={meals} />
           <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
             <UpcomingEventsCard section={events} onRetry={reload} today={dates.today} tomorrow={tomorrow} nowTime={nowTime} />
-            <TodayTasksCard section={tasks} onRetry={reload} today={dates.today} />
+            <div className="space-y-5">
+              <TodayTasksCard section={tasks} onRetry={reload} today={dates.today} />
+              <ShoppingCard section={shopping} onRetry={reload} />
+            </div>
             <div className="space-y-5 md:col-span-2 md:grid md:grid-cols-2 md:gap-5 md:space-y-0 xl:col-span-1 xl:block xl:space-y-5">
               <BudgetCard section={budget} onRetry={reload} />
               <RemindersCard section={reminders} onRetry={reload} now={now} today={dates.today} tomorrow={tomorrow} />

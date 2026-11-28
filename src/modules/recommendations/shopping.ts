@@ -40,7 +40,8 @@ export function buildShoppingList(planned: PlannedMeal[], recipesById: Map<strin
   let totalCents = 0
   for (const meal of planned) {
     totalCents += meal.costCents
-    const recipe = recipesById.get(meal.recipeId)
+    // Los platillos propios no tienen ingredientes registrados.
+    const recipe = meal.recipeId ? recipesById.get(meal.recipeId) : undefined
     if (!recipe) continue
     const factor = meal.servings / recipe.servings
     for (const ing of recipe.ingredients) {

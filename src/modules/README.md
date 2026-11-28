@@ -9,6 +9,7 @@ Las carpetas se crean al empezar cada módulo.
 | `tasks/` — lista de tareas con categorías y fecha límite | ✅ Implementado | `/tareas` |
 | `budget/` — presupuesto semanal en MXN y gastos | ✅ Implementado | `/presupuesto` |
 | `shopping/` — lista de compras para el próximo mandado | ✅ Implementado | `/compras` |
+| `menu/` — menú semanal (desayuno, comida y cena con tiempo de preparación) | ✅ Implementado | `/menu` |
 | `dashboard/` — vista general que integra los demás módulos | ✅ Implementado | `/` |
 | `recommendations/` — SI Recomendadora (reglas): comidas, organización semanal, lista de compras | ✅ Implementado | `/recomendaciones` |
 

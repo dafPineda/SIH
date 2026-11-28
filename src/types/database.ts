@@ -284,12 +284,16 @@ export type Database = {
         }
         Relationships: []
       }
-      /** Definida en supabase/meal_plans.sql */
+      /** Definida en supabase/meal_plans.sql (+ meal_plans_custom.sql: platillos propios) */
       meal_plans: {
         Row: {
           id: string
           user_id: string
-          recipe_id: string
+          /** null cuando es un platillo propio (custom_name). */
+          recipe_id: string | null
+          custom_name: string | null
+          /** Minutos de preparación de un platillo propio. */
+          prep_minutes: number | null
           plan_date: string
           meal_type: 'desayuno' | 'comida' | 'cena'
           servings: number
@@ -300,7 +304,9 @@ export type Database = {
         Insert: {
           id?: string
           user_id: string
-          recipe_id: string
+          recipe_id?: string | null
+          custom_name?: string | null
+          prep_minutes?: number | null
           plan_date: string
           meal_type: 'desayuno' | 'comida' | 'cena'
           servings: number
@@ -311,7 +317,9 @@ export type Database = {
         Update: {
           id?: string
           user_id?: string
-          recipe_id?: string
+          recipe_id?: string | null
+          custom_name?: string | null
+          prep_minutes?: number | null
           plan_date?: string
           meal_type?: 'desayuno' | 'comida' | 'cena'
           servings?: number

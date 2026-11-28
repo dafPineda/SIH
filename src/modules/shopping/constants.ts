@@ -30,3 +30,34 @@ export function categoryOrder(value: string | null): number {
   const i = SHOPPING_CATEGORIES.findIndex((c) => c.value === value)
   return i === -1 ? SHOPPING_CATEGORIES.length : i
 }
+
+/*
+ * Pasillo sugerido a partir del nombre (para artículos que llegan desde la SI).
+ * Reglas por palabra clave. El orden importa: primero lo más específico, para que
+ * "pasta dental" no caiga en Despensa ni "tortilla de harina" en Despensa.
+ */
+const KEYWORDS: [string, string[]][] = [
+  ['higiene', ['papel higienico', 'shampoo', 'pasta dental', 'cepillo', 'desodorante', 'toalla femenina']],
+  ['limpieza', ['jabon', 'cloro', 'detergente', 'suavizante', 'fibra', 'escoba', 'trapeador']],
+  ['panaderia', ['tortilla', 'bolillo', 'pan', 'tostada', 'telera']],
+  ['carnes', ['salchicha', 'chorizo', 'pechuga', 'carne', 'res', 'cerdo', 'jamon', 'pescado']],
+  ['despensa', ['lata', 'refrito', 'arroz', 'frijol', 'lenteja', 'pasta', 'fideo', 'avena', 'aceite', 'consome', 'mayonesa', 'sal', 'azucar', 'harina', 'chipotle', 'atun', 'galleta', 'cereal']],
+  ['carnes', ['pollo']],
+  ['lacteos', ['leche', 'queso', 'crema', 'huevo', 'yogur', 'mantequilla']],
+  ['frutas-verduras', ['jitomate', 'tomate', 'cebolla', 'chile', 'papa', 'calabacita', 'zanahoria', 'lechuga', 'limon', 'platano', 'aguacate', 'epazote', 'chicharo', 'verdura', 'fruta', 'manzana', 'naranja', 'cilantro', 'ajo', 'elote']],
+  ['bebidas', ['agua', 'jugo', 'refresco', 'cafe']],
+]
+
+/** Quita acentos: "Jabón" -> "jabon". */
+function simplify(text: string): string {
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+}
+
+export function guessShoppingCategory(name: string): string | null {
+  const text = simplify(name)
+  for (const [category, words] of KEYWORDS) {
+    // Palabras cortas (sal, res, pan, ajo) solo completas; las largas aceptan plural ("frijoles").
+    if (words.some((w) => new RegExp(w.length <= 3 ? `\\b${w}\\b` : `\\b${w}`).test(text))) return category
+  }
+  return null
+}

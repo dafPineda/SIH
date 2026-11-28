@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { SessionNotice } from '@/components/layout/SessionNotice'
 import { Button, Card, CardHeader, EmptyState, IconButton, InlineAlert, Spinner } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
+import { addManyShoppingItems, guessShoppingCategory } from '@/modules/shopping'
 import { getErrorMessage } from '@/services/supabase'
 import { ContextCard } from './components/ContextCard'
 import { DayPlanCard } from './components/DayPlanCard'
@@ -26,7 +27,7 @@ import {
   type WeekContext,
 } from './engine'
 import { fromCents, toCents } from './money'
-import { buildShoppingList } from './shopping'
+import { buildShoppingList, formatQuantity } from './shopping'
 import { usePreferences } from './hooks/usePreferences'
 import { useRecommendationData } from './hooks/useRecommendationData'
 
@@ -65,6 +66,8 @@ export function RecommendationsPage() {
         date: p.plan_date,
         mealType: p.meal_type,
         recipeId: p.recipe_id,
+        customName: p.custom_name,
+        prepMinutes: p.prep_minutes,
         servings: p.servings,
         costCents: toCents(p.estimated_cost),
         reason: p.reason,
@@ -101,6 +104,8 @@ export function RecommendationsPage() {
       accept([
         {
           recipe_id: option.recipe.id,
+          custom_name: null,
+          prep_minutes: null,
           plan_date: date,
           meal_type: mealType as 'comida' | 'cena',
           servings: prefs.people,
@@ -113,9 +118,11 @@ export function RecommendationsPage() {
   const acceptAhead = (s: MakeAheadSuggestion) =>
     run(`ahead|${s.cookDate}|${s.forDate}`, () =>
       accept([
-        { recipe_id: s.recipe.id, plan_date: s.cookDate, meal_type: s.cookMealType, servings: prefs.people, estimated_cost: fromCents(s.costCents), reason: s.reason.slice(0, 500) },
+        { recipe_id: s.recipe.id, custom_name: null, prep_minutes: null, plan_date: s.cookDate, meal_type: s.cookMealType, servings: prefs.people, estimated_cost: fromCents(s.costCents), reason: s.reason.slice(0, 500) },
         {
           recipe_id: s.recipe.id,
+          custom_name: null,
+          prep_minutes: null,
           plan_date: s.forDate,
           meal_type: s.forMealType,
           servings: prefs.people,
@@ -211,7 +218,7 @@ export function RecommendationsPage() {
                               key={key}
                               mealLabel={MEAL_LABELS[mealType]}
                               meal={planned}
-                              recipe={model.recipesById.get(planned.recipeId)}
+                              recipe={planned.recipeId ? model.recipesById.get(planned.recipeId) : undefined}
                               pending={pendingKey === key}
                               onRemove={() => run(key, () => remove(planned.id))}
                             />
@@ -251,7 +258,21 @@ export function RecommendationsPage() {
 
             {model.ahead.length > 0 && <MakeAheadCard suggestions={model.ahead} pendingKey={pendingKey} onAccept={acceptAhead} />}
 
-            <ShoppingListCard items={model.shopping.items} totalCents={model.shopping.totalCents} meals={model.upcomingMeals} />
+            <ShoppingListCard
+              items={model.shopping.items}
+              totalCents={model.shopping.totalCents}
+              meals={model.upcomingMeals}
+              onAddToList={async () => {
+                const { added, skipped } = await addManyShoppingItems(
+                  model.shopping.items.map((i) => ({
+                    name: i.name,
+                    quantity: i.quantity !== null ? formatQuantity(i.quantity, i.unit) : null,
+                    category: guessShoppingCategory(i.name),
+                  })),
+                )
+                return { added: added.length, skipped: skipped.length }
+              }}
+            />
           </div>
         </div>
       )}

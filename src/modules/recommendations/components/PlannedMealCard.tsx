@@ -26,8 +26,8 @@ export function PlannedMealCard({
           En tu plan
         </Badge>
       </div>
-      <p className="mt-1.5 font-display text-base leading-snug font-semibold">{recipe?.name ?? 'Receta no disponible'}</p>
-      <RecipeMeta prepMinutes={recipe?.prepMinutes ?? null} people={meal.servings} costCents={meal.costCents} />
+      <p className="mt-1.5 font-display text-base leading-snug font-semibold">{recipe?.name ?? meal.customName ?? 'Receta no disponible'}</p>
+      <RecipeMeta prepMinutes={recipe?.prepMinutes ?? meal.prepMinutes} people={meal.servings} costCents={meal.costCents} />
       {meal.reason && <p className="mt-1.5 text-xs text-muted">{meal.reason}</p>}
       {recipe && <IngredientsDisclosure recipe={recipe} people={meal.servings} />}
       <Button variant="ghost" size="sm" icon={<X aria-hidden />} onClick={onRemove} disabled={pending} className="mt-2 -ml-2">

@@ -65,7 +65,12 @@ export interface PlannedMeal {
   id: string
   date: string
   mealType: string
-  recipeId: string
+  /** null cuando es un platillo propio del Menú semanal. */
+  recipeId: string | null
+  /** Nombre del platillo propio (sin receta del catálogo). */
+  customName: string | null
+  /** Minutos de preparación de un platillo propio. */
+  prepMinutes: number | null
   servings: number
   costCents: number
   reason: string | null
@@ -248,7 +253,7 @@ export function recommendWeek(recipes: RecipeInfo[], ctx: WeekContext, prefs: Pr
 
   // Conteo de uso para variedad: planeadas + recomendadas en esta pasada.
   const used = new Map<string, number>()
-  for (const p of ctx.planned) used.set(p.recipeId, (used.get(p.recipeId) ?? 0) + 1)
+  for (const p of ctx.planned) if (p.recipeId) used.set(p.recipeId, (used.get(p.recipeId) ?? 0) + 1)
 
   let remainingAllowance = food.allowanceCents
   const maxCost = Math.max(1, ...recipes.map((r) => costForPeople(r, prefs.people)))
@@ -365,7 +370,7 @@ export function suggestMakeAhead(recipes: RecipeInfo[], ctx: WeekContext, prefs:
 
   const suggestions: MakeAheadSuggestion[] = []
   // Variedad: no sugerir recetas que ya están en el plan de la semana.
-  const usedRecipes = new Set<string>(ctx.planned.map((p) => p.recipeId))
+  const usedRecipes = new Set<string>(ctx.planned.flatMap((p) => (p.recipeId ? [p.recipeId] : [])))
   const usedCookSlots = new Set<string>()
 
   for (const busy of loads.filter((l) => l.level === 'busy' && l.date >= ctx.firstPlannableDay)) {

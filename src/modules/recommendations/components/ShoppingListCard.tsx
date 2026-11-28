@@ -1,13 +1,42 @@
-import { Check, Copy, ShoppingBasket } from 'lucide-react'
+import { Check, Copy, ListPlus, ShoppingBasket } from 'lucide-react'
 import { useState } from 'react'
-import { Button, Card, CardHeader, EmptyState } from '@/components/ui'
+import { Link } from 'react-router'
+import { Button, Card, CardHeader, EmptyState, InlineAlert } from '@/components/ui'
+import { getErrorMessage } from '@/services/supabase'
 import { formatMXN } from '../money'
 import { formatQuantity, shoppingListToText, type ShoppingItem } from '../shopping'
 
-/** Lista de compras calculada a partir del plan aceptado (no se guarda). */
-export function ShoppingListCard({ items, totalCents, meals }: { items: ShoppingItem[]; totalCents: number; meals: number }) {
+export interface ShoppingListCardProps {
+  items: ShoppingItem[]
+  totalCents: number
+  meals: number
+  /** Pasa los ingredientes a la Lista de compras. Devuelve cuántos se agregaron y cuántos ya estaban. */
+  onAddToList: () => Promise<{ added: number; skipped: number }>
+}
+
+/** Lista de ingredientes calculada a partir del plan aceptado (no se guarda aquí). */
+export function ShoppingListCard({ items, totalCents, meals, onAddToList }: ShoppingListCardProps) {
   const [copied, setCopied] = useState<'ok' | 'error' | null>(null)
+  const [adding, setAdding] = useState(false)
+  const [added, setAdded] = useState<{ ok: boolean; text: string } | null>(null)
   const totalLabel = `Costo estimado: ${formatMXN(totalCents)} (estimación, no precios reales)`
+
+  async function addToList() {
+    setAdding(true)
+    setAdded(null)
+    try {
+      const { added: n, skipped } = await onAddToList()
+      const parts = [
+        n ? `Se ${n === 1 ? 'agregó 1 artículo' : `agregaron ${n} artículos`} a tu lista de compras.` : 'No se agregó nada nuevo.',
+        skipped ? `${skipped} ya ${skipped === 1 ? 'estaba' : 'estaban'} en la lista.` : '',
+      ]
+      setAdded({ ok: true, text: parts.filter(Boolean).join(' ') })
+    } catch (err) {
+      setAdded({ ok: false, text: `No se pudo agregar: ${getErrorMessage(err)}` })
+    } finally {
+      setAdding(false)
+    }
+  }
 
   async function copy() {
     try {
@@ -43,9 +72,24 @@ export function ShoppingListCard({ items, totalCents, meals }: { items: Shopping
             Costo estimado: <span className="font-semibold tabular-nums">{formatMXN(totalCents)}</span>
           </p>
           <p className="text-2xs text-muted">Estimación aproximada, no son precios reales de supermercado.</p>
-          <Button variant="outline" size="sm" className="mt-3" icon={copied === 'ok' ? <Check aria-hidden /> : <Copy aria-hidden />} onClick={copy}>
-            {copied === 'ok' ? 'Copiada' : copied === 'error' ? 'No se pudo copiar' : 'Copiar lista'}
-          </Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="secondary" size="sm" icon={<ListPlus aria-hidden />} onClick={addToList} disabled={adding}>
+              {adding ? 'Agregando…' : 'Agregar a mi lista'}
+            </Button>
+            <Button variant="outline" size="sm" icon={copied === 'ok' ? <Check aria-hidden /> : <Copy aria-hidden />} onClick={copy}>
+              {copied === 'ok' ? 'Copiada' : copied === 'error' ? 'No se pudo copiar' : 'Copiar lista'}
+            </Button>
+          </div>
+          {added && (
+            <InlineAlert tone={added.ok ? 'success' : 'error'} className="mt-3">
+              {added.text}{' '}
+              {added.ok && (
+                <Link to="/compras" className="font-semibold underline">
+                  Ver lista de compras
+                </Link>
+              )}
+            </InlineAlert>
+          )}
         </>
       )}
     </Card>
