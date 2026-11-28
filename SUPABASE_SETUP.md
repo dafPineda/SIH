@@ -97,6 +97,26 @@ VITE_SUPABASE_ANON_KEY=sb_publishable_xxxxxxxxxxxxxxxx
 - `.env` ya está en `.gitignore`. Solo `.env.example` (sin valores reales) se sube a GitHub.
 - Para Vercel, más adelante: **Project → Settings → Environment Variables**, con los mismos dos nombres.
 
+### Usuario de prueba (solo desarrollo)
+
+La app todavía no tiene pantalla de inicio de sesión, pero las tablas privadas (eventos, recordatorios…) exigen una sesión por RLS.
+Con `npm run dev`, la app inicia sesión automáticamente con un usuario de prueba:
+
+1. Dashboard → **Authentication → Users → Add user → Create new user**.
+2. Escribe un correo y una contraseña **solo para pruebas** (no reutilices una contraseña real) y marca **Auto Confirm User**.
+3. Agrégalos al `.env`:
+
+   ```env
+   VITE_DEV_USER_EMAIL=prueba@example.com
+   VITE_DEV_USER_PASSWORD=una-contraseña-de-prueba
+   ```
+
+4. Reinicia `npm run dev`.
+
+- Estas dos variables **solo se usan en desarrollo**: el build de producción (`npm run build`) no las incluye. No las configures en Vercel.
+- Todo el equipo puede usar el mismo usuario de prueba; en ese caso todos verán los mismos datos.
+- Cuando exista la pantalla de login, este mecanismo se elimina.
+
 ---
 
 ## 6. Cómo se conecta React con Supabase
@@ -134,7 +154,7 @@ Cada módulo futuro tendrá su propio `services.ts` siguiendo ese patrón (ver [
 npm run dev
 ```
 
-Abre <http://localhost:5173>. La tarjeta **Estado de la conexión con Supabase** muestra uno de estos resultados:
+Abre <http://localhost:5173/estado> (o el enlace **Estado de conexión** de la barra lateral, sección *Desarrollo*). La tarjeta **Supabase** muestra uno de estos resultados:
 
 | Resultado | Significado | Qué hacer |
 |---|---|---|
@@ -227,7 +247,7 @@ Las tablas privadas requieren sesión. Como todavía no hay pantalla de login, c
 1. **Authentication → Users → Add user → Create new user**.
 2. Escribe un correo y contraseña de prueba y marca **Auto Confirm User**.
 
-Después crea **temporalmente** este componente (p. ej. `src/pages/SupabaseTest.tsx`) y muéstralo en `App.tsx` en lugar de `<HomePage />`.
+Después crea **temporalmente** este componente (p. ej. `src/pages/SupabaseTest.tsx`) y regístralo como ruta en `App.tsx` (`<Route path="prueba" element={<SupabaseTest />} />`); ábrelo en `/prueba`.
 **Bórralo al terminar** y no lo subas a GitHub con credenciales escritas.
 
 ```tsx

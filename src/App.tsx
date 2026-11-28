@@ -1,11 +1,28 @@
-import { MainLayout } from '@/layouts/MainLayout'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { AppShell } from '@/layouts/AppShell'
+import { CalendarPage } from '@/modules/calendar'
+import { ConnectionStatusPage } from '@/pages/ConnectionStatusPage'
+import { DesignSystemPage } from '@/pages/DesignSystemPage'
 import { HomePage } from '@/pages/HomePage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
+import { AuthProvider } from '@/providers/AuthProvider'
 
-// Cuando existan varias páginas, aquí se agregará el enrutador (p. ej. react-router).
+// Rutas de la app. Cada módulo nuevo registra aquí su página
+// y se habilita en src/config/navigation.ts.
 export default function App() {
   return (
-    <MainLayout>
-      <HomePage />
-    </MainLayout>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<HomePage />} />
+            <Route path="calendario" element={<CalendarPage />} />
+            <Route path="estado" element={<ConnectionStatusPage />} />
+            <Route path="diseno" element={<DesignSystemPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }

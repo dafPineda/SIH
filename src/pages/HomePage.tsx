@@ -1,99 +1,75 @@
-import type { ReactNode } from 'react'
-import { APP_NAME, APP_TAGLINE } from '@/config/app'
-import { useSupabaseHealth } from '@/hooks/useSupabaseHealth'
-import type { HealthStatus } from '@/services/supabase'
+import { CalendarDays, ListChecks, ShoppingBasket, Sparkles, UtensilsCrossed, type LucideIcon } from 'lucide-react'
+import { useState } from 'react'
+import { PageHeader } from '@/components/layout/PageHeader'
+import { Badge, Card, CardHeader, type Tone } from '@/components/ui'
+import { formatLongDate, greetingFor } from '@/utils/date'
 
-/** Página provisional: confirma que React, Tailwind y Supabase funcionan. */
+/**
+ * Vista general PROVISIONAL.
+ * Reproduce la distribución de la referencia con tarjetas vacías; cada una se
+ * reemplazará por el componente real cuando se construya su módulo.
+ */
 export function HomePage() {
-  const { loading, status, refresh } = useSupabaseHealth()
+  // Fecha fija al montar la página (evita recalcularla en cada render).
+  const [now] = useState(() => new Date())
 
   return (
-    <div className="space-y-8">
-      <section>
-        <h1 className="text-3xl font-bold tracking-tight">{APP_NAME}</h1>
-        <p className="mt-2 text-slate-600">{APP_TAGLINE}</p>
-      </section>
+    <>
+      <PageHeader
+        eyebrow={
+          <>
+            <CalendarDays aria-hidden />
+            {formatLongDate(now)}
+          </>
+        }
+        title={greetingFor(now)}
+        description="Aquí tendrás el resumen tranquilo de lo que sucede hoy."
+      />
 
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold">Estado de la conexión con Supabase</h2>
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={loading}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
-          >
-            {loading ? 'Verificando…' : 'Volver a verificar'}
-          </button>
-        </div>
+      <div className="space-y-5">
+        {/* Recomendación de SI (ancho completo) */}
+        <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div aria-hidden className="h-28 w-full shrink-0 rounded-item bg-cream sm:h-16 sm:w-20" />
+          <div className="min-w-0 flex-1">
+            <Badge tone="teal" icon={<Sparkles aria-hidden />}>
+              Super Inteligencia · Hoy
+            </Badge>
+            <p className="mt-2 font-display text-lg leading-tight font-semibold">Recomendación del día</p>
+            <p className="mt-1 text-xs text-muted">Aquí aparecerán las recomendaciones de SI. Módulo en preparación.</p>
+          </div>
+        </Card>
 
-        <div className="mt-4">
-          {loading || !status ? (
-            <p className="text-slate-500">Verificando conexión…</p>
-          ) : (
-            <HealthDetails status={status} />
-          )}
+        {/* Columnas: agenda | tareas | (menú + compras) */}
+        <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <PlaceholderCard title="Agenda de hoy" subtitle="Eventos y horarios clave" icon={CalendarDays} />
+          <PlaceholderCard title="Tareas y rutinas" subtitle="Pendientes del día" icon={ListChecks} />
+          <div className="space-y-5 md:col-span-2 md:grid md:grid-cols-2 md:gap-5 md:space-y-0 xl:col-span-1 xl:block xl:space-y-5">
+            <PlaceholderCard title="Menú del día" subtitle="Planificación sin prisas" icon={UtensilsCrossed} iconTone="coral" />
+            <PlaceholderCard title="Lista de compras" subtitle="Despensa y frescos" icon={ShoppingBasket} iconTone="coral" />
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   )
 }
 
-function HealthDetails({ status }: { status: HealthStatus }) {
-  switch (status.state) {
-    case 'missing-env':
-      return (
-        <StatusBox tone="warning" title="Faltan variables de entorno">
-          <p>
-            No se encontraron: <code className="font-mono">{status.missing.join(', ')}</code>.
-          </p>
-          <p className="mt-1">
-            Copia <code className="font-mono">.env.example</code> como <code className="font-mono">.env</code>,
-            completa los valores y reinicia <code className="font-mono">npm run dev</code>.
-          </p>
-        </StatusBox>
-      )
-    case 'error':
-      return (
-        <StatusBox tone="error" title="No se pudo conectar">
-          <p className="font-mono text-sm">{status.message}</p>
-          {status.hint && <p className="mt-1">{status.hint}</p>}
-        </StatusBox>
-      )
-    case 'ok':
-      return (
-        <StatusBox tone="success" title="Conectado correctamente">
-          <ul className="list-inside list-disc space-y-1">
-            <li>Tabla pública <code className="font-mono">recipes</code>: {status.recipesCount} registro(s).</li>
-            <li>
-              Sesión:{' '}
-              {status.hasSession ? `activa (${status.userEmail ?? 'sin correo'})` : 'sin iniciar (normal por ahora)'}
-            </li>
-          </ul>
-        </StatusBox>
-      )
-  }
-}
-
-const tones = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  warning: 'border-amber-200 bg-amber-50 text-amber-900',
-  error: 'border-red-200 bg-red-50 text-red-900',
-} as const
-
-function StatusBox({
-  tone,
+function PlaceholderCard({
   title,
-  children,
+  subtitle,
+  icon: Icon,
+  iconTone = 'teal',
 }: {
-  tone: keyof typeof tones
   title: string
-  children: ReactNode
+  subtitle: string
+  icon: LucideIcon
+  iconTone?: Tone
 }) {
   return (
-    <div className={`rounded-lg border p-4 ${tones[tone]}`}>
-      <p className="font-semibold">{title}</p>
-      <div className="mt-2 text-sm">{children}</div>
-    </div>
+    <Card>
+      <CardHeader title={title} subtitle={subtitle} icon={<Icon />} iconTone={iconTone} />
+      <div className="flex h-28 items-center justify-center rounded-item border border-dashed border-line text-xs text-muted">
+        Módulo en preparación
+      </div>
+    </Card>
   )
 }

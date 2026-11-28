@@ -8,7 +8,9 @@ Proyecto para el **Super Intelligence Hackathon (SIH)**.
 
 App web personal de organización. Agrupará, en módulos independientes, la agenda (eventos y recordatorios), una lista de pendientes, un presupuesto semanal con registro de gastos y recomendaciones de SI (super inteligencia), por ejemplo recetas según ese presupuesto.
 
-**Estado actual:** base técnica únicamente. Ya existen la estructura del proyecto, la conexión con Supabase, el esquema de base de datos con RLS y una página que verifica la conexión. Todavía no hay ningún módulo funcional.
+**Estado actual:** base técnica, sistema de diseño y **Módulo 1: Calendario y recordatorios** (`/calendario`). El resto de los módulos está pendiente.
+
+> En desarrollo, la app inicia sesión con un usuario de prueba (ver [SUPABASE_SETUP.md](SUPABASE_SETUP.md#usuario-de-prueba-solo-desarrollo)).
 
 ## Tecnologías
 
@@ -69,15 +71,22 @@ Define estas variables en un archivo `.env` en la raíz del proyecto (plantilla:
 │   ├── schema.sql            # Tablas, índices, RLS y trigger de perfiles (idempotente)
 │   └── seed.sql              # Recetas de prueba (opcional)
 ├── src/
+│   ├── components/
+│   │   ├── layout/           # Sidebar, PageHeader
+│   │   └── ui/               # Button, Card, Badge, Chip, Checkbox... (sistema de diseño)
 │   ├── config/
-│   │   └── app.ts            # Nombre temporal de la app y constantes generales
+│   │   ├── app.ts            # Nombre temporal de la app y constantes generales
+│   │   └── navigation.ts     # Menú de la barra lateral
 │   ├── hooks/
 │   │   └── useSupabaseHealth.ts
 │   ├── layouts/
-│   │   └── MainLayout.tsx    # Encabezado + contenedor de página
+│   │   └── AppShell.tsx      # Barra lateral + contenido (responsive)
 │   ├── modules/              # Una carpeta por funcionalidad (ver modules/README.md)
 │   ├── pages/
-│   │   └── HomePage.tsx      # Página provisional con estado de la conexión
+│   │   ├── HomePage.tsx              # Vista general (provisional)
+│   │   ├── ConnectionStatusPage.tsx  # /estado  — verificación de Supabase
+│   │   ├── DesignSystemPage.tsx      # /diseno  — muestra de componentes y colores
+│   │   └── NotFoundPage.tsx
 │   ├── services/
 │   │   └── supabase/
 │   │       ├── client.ts     # Cliente único de Supabase
@@ -86,16 +95,28 @@ Define estas variables en un archivo `.env` en la raíz del proyecto (plantilla:
 │   │       └── index.ts      # Exportaciones públicas
 │   ├── types/
 │   │   └── database.ts       # Tipos de las tablas (formato de `supabase gen types`)
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── index.css             # Tailwind
+│   ├── utils/                # cn() para clases, utilidades de fechas
+│   ├── App.tsx               # Rutas
+│   ├── main.tsx              # Punto de entrada + fuentes
+│   ├── index.css             # Tailwind + tokens del sistema de diseño
 │   └── vite-env.d.ts         # Tipos de import.meta.env
 ├── .env.example
 ├── SUPABASE_SETUP.md
+├── vercel.json               # Redirige todas las rutas a index.html (SPA)
 └── vite.config.ts            # Plugins React + Tailwind y alias "@/" -> src/
 ```
 
-Las carpetas `components/` y `utils/` compartidas, así como las de cada módulo (`modules/calendar`, `modules/tasks`, etc.), se crearán cuando tengan contenido real.
+Las carpetas de cada módulo (`modules/calendar`, `modules/tasks`, etc.) se crearán cuando tengan contenido real.
+
+## Sistema de diseño
+
+- **Tokens** (colores, fuentes, radios, sombras) en [src/index.css](src/index.css), dentro de `@theme`. Cada token es variable CSS y clase de Tailwind: `bg-teal`, `text-coral-ink`, `rounded-card`, `shadow-card`.
+- **Paleta:** crema `#F6E7DD`, rosa `#FBBCB0`, coral `#F26A6A`, verde azulado `#44979A`, menta `#63B9A7`, salvia `#B4E0B9`. No se modifica.
+- **Accesibilidad:** detrás de texto blanco o en texto pequeño se usan los tonos `-dark` / `-ink`, que cumplen contraste AA (≥ 4.5:1).
+- **Fuentes:** Fraunces (títulos) y Plus Jakarta Sans (interfaz), empaquetadas con `@fontsource-variable`. Son aproximaciones a la referencia.
+- **Componentes:** en `src/components/ui`. Se ven todos juntos en **/diseno** al ejecutar `npm run dev`.
+- **Iconos:** [lucide-react](https://lucide.dev/icons).
+- Solo modo claro.
 
 ### Convenciones
 

@@ -1,9 +1,12 @@
 # Módulos
 
 Cada funcionalidad vive en su propia carpeta y se desarrolla de forma independiente.
-Las carpetas se crean al empezar cada módulo (por ahora no hay ninguno implementado).
+Las carpetas se crean al empezar cada módulo.
 
-Módulos previstos: `calendar/`, `reminders/`, `tasks/`, `budget/`, `recommendations/`.
+| Módulo | Estado | Ruta |
+|---|---|---|
+| `calendar/` — calendario semanal y recordatorios recurrentes | ✅ Implementado | `/calendario` |
+| `tasks/`, `budget/`, `recommendations/`… | Pendiente | — |
 
 ## Estructura sugerida de un módulo
 

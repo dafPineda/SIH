@@ -1,1 +1,90 @@
 @import "tailwindcss";
+
+/*
+ * =============================================================================
+ * Sistema de diseño
+ * =============================================================================
+ * Cada token de @theme se convierte en variable CSS (var(--color-teal)) y en
+ * clases de Tailwind (bg-teal, text-teal-dark, rounded-card, shadow-card...).
+ *
+ * Paleta de referencia (NO modificar): crema, rosa, coral, verde azulado, menta, salvia.
+ * Los tonos "-dark" y "-ink" existen solo por accesibilidad: se usan detrás o
+ * como color de texto pequeño para alcanzar contraste AA (>= 4.5:1).
+ * Solo modo claro.
+ */
+@theme {
+  /* --- Paleta base ------------------------------------------------------- */
+  --color-cream: #f6e7dd;
+  --color-blush: #fbbcb0;
+  --color-coral: #f26a6a;
+  --color-teal: #44979a;
+  --color-mint: #63b9a7;
+  --color-sage: #b4e0b9;
+
+  /* --- Tonos accesibles (texto blanco encima >= 4.5:1) -------------------- */
+  --color-teal-dark: #3a8184; /* barra lateral, botón principal, enlaces */
+  --color-teal-darker: #2f6a6c; /* hover */
+  --color-coral-dark: #c05454; /* botón "Agregar", texto coral pequeño */
+  --color-coral-darker: #a94646; /* hover */
+  --color-mint-dark: #3a8273; /* botón "+" con icono blanco */
+
+  /* --- Fondos suaves (etiquetas, iconos, estados) ------------------------ */
+  --color-teal-soft: #e6f2f2;
+  --color-coral-soft: #fdecea;
+  --color-mint-soft: #e8f5f0;
+  --color-sage-soft: #edf7ee;
+  --color-blush-soft: #fdf0ec;
+  --color-cream-soft: #fbf4ef;
+
+  /* --- Texto sobre fondos suaves (>= 4.5:1 con su fondo) ----------------- */
+  --color-teal-ink: #357577;
+  --color-coral-ink: #af4d4d;
+  --color-mint-ink: #40776c;
+  --color-sage-ink: #3f7446;
+  --color-blush-ink: #a8524a;
+
+  /* --- Neutros ----------------------------------------------------------- */
+  --color-ink: #1e2a2b; /* texto principal */
+  --color-muted: #667273; /* texto secundario */
+  --color-subtle: #9aa5a6; /* placeholders, texto tachado */
+  --color-line: #e6ebea; /* bordes */
+  --color-surface: #ffffff; /* tarjetas */
+  --color-canvas: #fbfbfa; /* fondo de página */
+
+  /* --- Tipografía -------------------------------------------------------- */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala: 11 / 12 / 14 / 16 / 18 / 24 / 34 px */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-display: 2.125rem;
+  --text-display--line-height: 1.15;
+
+  /* --- Bordes y sombras -------------------------------------------------- */
+  --radius-card: 1rem; /* 16px: tarjetas */
+  --radius-item: 0.75rem; /* 12px: elementos dentro de tarjetas */
+  --radius-control: 0.625rem; /* 10px: botones, inputs */
+
+  --shadow-card: 0 1px 2px rgb(16 40 40 / 0.04), 0 4px 16px rgb(16 40 40 / 0.04);
+  --shadow-pop: 0 8px 30px rgb(16 40 40 / 0.12);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --spacing-sidebar: 16.25rem; /* 260px */
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-sm text-ink;
+  }
+
+  /* Foco visible y consistente en toda la app */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-dark;
+  }
+}
