@@ -253,6 +253,37 @@ export type Database = {
         }
         Relationships: []
       }
+      /** Definida en supabase/contacts.sql */
+      contacts: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          phone: string
+          relationship: string | null
+          email: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          name: string
+          phone: string
+          relationship?: string | null
+          email?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          phone?: string
+          relationship?: string | null
+          email?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       /** Definida en supabase/shopping_items.sql */
       shopping_items: {
         Row: {

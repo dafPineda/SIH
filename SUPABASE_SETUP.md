@@ -70,6 +70,8 @@ Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
 
 **Para el Menú semanal** ejecuta también [supabase/meal_plans_custom.sql](supabase/meal_plans_custom.sql) (después de `meal_plans.sql`): permite platillos propios con su tiempo. No borra datos.
 
+**Para los Contactos** ejecuta también [supabase/contacts.sql](supabase/contacts.sql): crea la tabla `contacts` con RLS.
+
 **Para la Lista de compras** ejecuta también [supabase/shopping_items.sql](supabase/shopping_items.sql): crea la tabla `shopping_items` con RLS.
 
 ### Qué crea el script
@@ -85,6 +87,7 @@ Ambos son idempotentes: no duplican nada si se ejecutan dos veces.
 | `recipes` | Catálogo de recetas | **Lectura pública**, sin escritura desde la app |
 | `meal_plans` | Plan semanal de comidas (desde `meal_plans.sql`) | Privado |
 | `shopping_items` | Lista de compras (desde `shopping_items.sql`) | Privado |
+| `contacts` | Contactos importantes (desde `contacts.sql`) | Privado |
 
 También crea un **trigger** (`on_auth_user_created`) que genera automáticamente la fila en `profiles` cada vez que alguien se registra.
 
@@ -237,7 +240,7 @@ Políticas de este proyecto:
 | `events`, `reminders`, `tasks`, `budgets` | `user_id = auth.uid()` | ídem | ídem | ídem |
 | `expenses` | `user_id = auth.uid()` | ídem **y** el `budget_id` debe ser de un presupuesto propio | ídem | `user_id = auth.uid()` |
 | `recipes` | todos (`anon` y `authenticated`) | nadie | nadie | nadie |
-| `meal_plans`, `shopping_items` | `user_id = auth.uid()` | ídem | ídem | ídem |
+| `meal_plans`, `shopping_items`, `contacts` | `user_id = auth.uid()` | ídem | ídem | ídem |
 
 En la práctica:
 

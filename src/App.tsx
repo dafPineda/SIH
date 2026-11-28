@@ -3,6 +3,7 @@ import { RequireAuth } from '@/components/layout/RequireAuth'
 import { AppShell } from '@/layouts/AppShell'
 import { BudgetPage } from '@/modules/budget'
 import { CalendarPage } from '@/modules/calendar'
+import { ContactsPage } from '@/modules/contacts'
 import { DashboardPage } from '@/modules/dashboard'
 import { MenuPage } from '@/modules/menu'
 import { RecommendationsPage } from '@/modules/recommendations'
@@ -30,6 +31,7 @@ export default function App() {
               <Route index element={<DashboardPage />} />
               <Route path="calendario" element={<CalendarPage />} />
               <Route path="tareas" element={<TasksPage />} />
+              <Route path="contactos" element={<ContactsPage />} />
               <Route path="compras" element={<ShoppingListPage />} />
               <Route path="menu" element={<MenuPage />} />
               <Route path="presupuesto" element={<BudgetPage />} />

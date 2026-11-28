@@ -1,6 +1,7 @@
 import {
   Activity,
   CalendarDays,
+  Contact,
   LayoutDashboard,
   ListChecks,
   Palette,
@@ -37,6 +38,7 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Vista general', to: '/', icon: LayoutDashboard },
       { label: 'Calendario', to: '/calendario', icon: CalendarDays },
       { label: 'Tareas y rutinas', to: '/tareas', icon: ListChecks },
+      { label: 'Contactos', to: '/contactos', icon: Contact },
       { label: 'Lista de compras', to: '/compras', icon: ShoppingBasket },
       { label: 'Menú semanal', to: '/menu', icon: UtensilsCrossed },
       { label: 'Presupuesto', to: '/presupuesto', icon: Wallet },
