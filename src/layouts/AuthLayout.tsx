@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import { APP_NAME, APP_TAGLINE } from '@/config/app'
 
 /** Estructura de las pantallas de acceso: marca a la izquierda (escritorio) y formulario. */
@@ -7,7 +8,7 @@ export function AuthLayout({ title, description, children }: { title: string; de
     <div className="grid min-h-dvh bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <aside className="hidden flex-col justify-between bg-teal-dark p-10 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <span aria-hidden className="size-9 rounded-control bg-white" />
+          <BrandLogo tile className="size-11" />
           <div>
             <p className="text-base leading-tight font-bold">{APP_NAME}</p>
             <p className="text-xs text-white">{APP_TAGLINE}</p>
@@ -29,7 +30,7 @@ export function AuthLayout({ title, description, children }: { title: string; de
       <main className="flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span aria-hidden className="size-9 rounded-control bg-teal-dark" />
+            <BrandLogo className="size-10" />
             <p className="text-base font-bold">{APP_NAME}</p>
           </div>
           <h1 className="font-display text-[1.75rem] leading-tight font-bold sm:text-display">{title}</h1>

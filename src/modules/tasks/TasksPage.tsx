@@ -4,11 +4,13 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { SessionNotice } from '@/components/layout/SessionNotice'
 import { AddButton, Badge, Button, Card, CardHeader, ConfirmDialog, EmptyState, InlineAlert, SegmentedControl, Spinner } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
+import { PersonFilter, useGroup, type PersonFilterValue } from '@/modules/group'
 import { getErrorMessage } from '@/services/supabase'
 import { TaskFormModal, type TaskFormTarget } from './components/TaskFormModal'
 import { TaskItem } from './components/TaskItem'
 import { toISODate } from './dates'
 import { useTasks } from './hooks/useTasks'
+import { belongsTo, canManageTask } from './permissions'
 import type { Task, TaskFilter } from './types'
 
 /** Módulo 2: lista de tareas. Ruta: /tareas */
@@ -25,8 +27,16 @@ export function TasksPage() {
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
-  const pending = useMemo(() => tasks.filter((t) => !t.is_completed), [tasks])
-  const completed = useMemo(() => tasks.filter((t) => t.is_completed), [tasks])
+  // Modo comunidad: ver lo de todos o solo lo de una persona.
+  const group = useGroup()
+  const [personFilter, setPersonFilter] = useState<PersonFilterValue>('all')
+  const person = group.group && group.memberInfo(personFilter) ? personFilter : 'all'
+  const shown = useMemo(() => (person === 'all' ? tasks : tasks.filter((t) => belongsTo(t, person))), [tasks, person])
+  const personInfo = group.memberInfo(person)
+  const listTitle = !group.group ? 'Mis tareas' : person === 'all' ? 'Tareas de todos' : personInfo?.isMe ? 'Mis tareas' : `Tareas de ${personInfo?.name}`
+
+  const pending = useMemo(() => shown.filter((t) => !t.is_completed), [shown])
+  const completed = useMemo(() => shown.filter((t) => t.is_completed), [shown])
   /** Pendientes del día: vencen hoy o ya vencieron. */
   const forToday = useMemo(() => pending.filter((t) => t.due_date !== null && t.due_date <= today), [pending, today])
   const visible = filter === 'pending' ? pending : completed
@@ -59,12 +69,14 @@ export function TasksPage() {
     }
   }
 
-  const itemHandlers = {
+  const itemHandlers = (task: Task) => ({
+    task,
+    canManage: canManageTask(task, group.userId, group.canAssign),
     today,
     onToggle: toggle,
     onEdit: (task: Task) => setFormTarget({ mode: 'edit', task }),
     onDelete: requestDelete,
-  }
+  })
 
   return (
     <>
@@ -105,6 +117,7 @@ export function TasksPage() {
       {signedIn && load.status === 'ready' && (
         <div className="space-y-4">
           {toggleError && <InlineAlert tone="error">{toggleError}</InlineAlert>}
+          <PersonFilter value={person} onChange={setPersonFilter} />
 
           <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
             {/* Para hoy: primero en móvil, columna derecha en escritorio */}
@@ -127,7 +140,7 @@ export function TasksPage() {
               ) : (
                 <ul className="space-y-2" aria-label="Tareas para hoy">
                   {forToday.map((task) => (
-                    <TaskItem key={task.id} task={task} compact {...itemHandlers} />
+                    <TaskItem key={task.id} compact {...itemHandlers(task)} />
                   ))}
                 </ul>
               )}
@@ -135,7 +148,7 @@ export function TasksPage() {
 
             <Card className="lg:col-span-2">
               <CardHeader
-                title="Mis tareas"
+                title={listTitle}
                 subtitle={`${pending.length} pendientes · ${completed.length} completadas`}
                 icon={<ListChecks />}
               />
@@ -170,7 +183,7 @@ export function TasksPage() {
                 <>
                   <ul className="space-y-2" aria-label={filter === 'pending' ? 'Tareas pendientes' : 'Tareas completadas'}>
                     {visible.map((task) => (
-                      <TaskItem key={task.id} task={task} {...itemHandlers} />
+                      <TaskItem key={task.id} {...itemHandlers(task)} />
                     ))}
                   </ul>
                   {filter === 'pending' && (

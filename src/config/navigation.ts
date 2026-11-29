@@ -7,6 +7,7 @@ import {
   Palette,
   ShoppingBasket,
   Sparkles,
+  Users,
   UtensilsCrossed,
   Wallet,
   type LucideIcon,
@@ -43,6 +44,7 @@ export const NAVIGATION: NavGroup[] = [
       { label: 'Menú semanal', to: '/menu', icon: UtensilsCrossed },
       { label: 'Presupuesto', to: '/presupuesto', icon: Wallet },
       { label: 'SI Recomendadora', to: '/recomendaciones', icon: Sparkles },
+      { label: 'Mi grupo', to: '/grupo', icon: Users },
     ],
   },
   {

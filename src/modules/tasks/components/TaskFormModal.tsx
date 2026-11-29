@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
-import { Button, Field, InlineAlert, Modal, Select, Textarea, TextInput } from '@/components/ui'
+import { Button, Field, InlineAlert, Modal, Select, Switch, Textarea, TextInput } from '@/components/ui'
+import { useGroup } from '@/modules/group'
 import { getErrorMessage } from '@/services/supabase'
 import { DEFAULT_TASK_CATEGORY, getTaskCategory, TASK_CATEGORIES } from '../constants'
 import type { Task, TaskInput } from '../types'
@@ -38,6 +39,14 @@ function TaskForm({ target, onClose, onSubmit }: TaskFormModalProps & { target: 
   // Conserva una categoría guardada que ya no esté en la lista.
   const unknownCategory = !TASK_CATEGORIES.some((c) => c.value === category)
 
+  // Modo comunidad: compartir con el grupo y responsable.
+  const { group, members, userId, canAssign } = useGroup()
+  const [shared, setShared] = useState(initial ? initial.group_id !== null : group !== null)
+  const [assignee, setAssignee] = useState(initial?.assigned_to ?? '')
+  // Quien administra tareas elige a cualquiera; los demás, solo a sí mismos.
+  // Si la tarea ya tenía otro responsable, se conserva como opción.
+  const assignable = members.filter((m) => canAssign || m.user_id === userId || m.user_id === initial?.assigned_to)
+
   const [titleError, setTitleError] = useState<string | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -52,7 +61,8 @@ function TaskForm({ target, onClose, onSubmit }: TaskFormModalProps & { target: 
     setSaving(true)
     setSubmitError(null)
     try {
-      await onSubmit({ title: trimmed, description: description.trim() || null, category, due_date: dueDate || null }, target)
+      const groupFields = group ? { group_id: shared ? group.id : null, assigned_to: shared ? assignee || null : null } : {}
+      await onSubmit({ title: trimmed, description: description.trim() || null, category, due_date: dueDate || null, ...groupFields }, target)
       onClose()
     } catch (err) {
       setSubmitError(getErrorMessage(err))
@@ -89,6 +99,44 @@ function TaskForm({ target, onClose, onSubmit }: TaskFormModalProps & { target: 
           <TextInput id={`${ids}-due`} type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
         </Field>
       </div>
+
+      {group && (
+        <div className="space-y-4 rounded-item border border-line p-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-ink">
+                Compartir con «{group.name}»
+              </p>
+              <p className="mt-0.5 text-xs text-muted">{shared ? 'La verán todos en el grupo.' : 'Solo tú la verás.'}</p>
+            </div>
+            <Switch
+              label={`Compartir con «${group.name}»`}
+              checked={shared}
+              onCheckedChange={(on) => {
+                setShared(on)
+                if (!on) setAssignee('')
+              }}
+            />
+          </div>
+          {shared && (
+            <Field
+              label="Responsable"
+              htmlFor={`${ids}-assignee`}
+              optional
+              hint={canAssign ? undefined : 'Solo quien administra las tareas puede asignarlas a otra persona.'}
+            >
+              <Select id={`${ids}-assignee`} value={assignee} onChange={(e) => setAssignee(e.target.value)}>
+                <option value="">Sin responsable</option>
+                {assignable.map((m) => (
+                  <option key={m.user_id} value={m.user_id}>
+                    {m.user_id === userId ? `${m.display_name} (yo)` : m.display_name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          )}
+        </div>
+      )}
 
       <Field label="Descripción" htmlFor={`${ids}-description`} optional>
         <Textarea id={`${ids}-description`} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Detalles o notas…" />

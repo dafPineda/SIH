@@ -63,6 +63,8 @@ export type Database = {
           start_time: string | null
           end_time: string | null
           category: string | null
+          /** Compartido con el grupo (supabase/groups.sql); null = privado. */
+          group_id: string | null
           created_at: string
         }
         Insert: {
@@ -74,6 +76,7 @@ export type Database = {
           start_time?: string | null
           end_time?: string | null
           category?: string | null
+          group_id?: string | null
           created_at?: string
         }
         Update: {
@@ -85,6 +88,7 @@ export type Database = {
           start_time?: string | null
           end_time?: string | null
           category?: string | null
+          group_id?: string | null
           created_at?: string
         }
         Relationships: []
@@ -131,6 +135,10 @@ export type Database = {
           category: string | null
           due_date: string | null
           is_completed: boolean
+          /** Compartida con el grupo (supabase/groups.sql); null = privada. */
+          group_id: string | null
+          /** Responsable; null = sin responsable. */
+          assigned_to: string | null
           created_at: string
         }
         Insert: {
@@ -141,6 +149,8 @@ export type Database = {
           category?: string | null
           due_date?: string | null
           is_completed?: boolean
+          group_id?: string | null
+          assigned_to?: string | null
           created_at?: string
         }
         Update: {
@@ -151,6 +161,8 @@ export type Database = {
           category?: string | null
           due_date?: string | null
           is_completed?: boolean
+          group_id?: string | null
+          assigned_to?: string | null
           created_at?: string
         }
         Relationships: []
@@ -252,6 +264,64 @@ export type Database = {
           created_at?: string
         }
         Relationships: []
+      }
+      /** Definida en supabase/groups.sql (modo comunidad) */
+      groups: {
+        Row: {
+          id: string
+          name: string
+          invite_code: string
+          created_by: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          invite_code: string
+          created_by: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          invite_code?: string
+          created_by?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      /** Definida en supabase/groups.sql. Solo lectura: se modifica con las funciones RPC. */
+      group_members: {
+        Row: {
+          group_id: string
+          user_id: string
+          display_name: string
+          role: 'admin' | 'member'
+          joined_at: string
+        }
+        Insert: {
+          group_id: string
+          user_id: string
+          display_name: string
+          role?: 'admin' | 'member'
+          joined_at?: string
+        }
+        Update: {
+          group_id?: string
+          user_id?: string
+          display_name?: string
+          role?: 'admin' | 'member'
+          joined_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'group_members_group_id_fkey'
+            columns: ['group_id']
+            isOneToOne: false
+            referencedRelation: 'groups'
+            referencedColumns: ['id']
+          },
+        ]
       }
       /** Definida en supabase/contacts.sql */
       contacts: {
@@ -370,7 +440,15 @@ export type Database = {
       }
     }
     Views: { [_ in never]: never }
-    Functions: { [_ in never]: never }
+    /** Funciones RPC de supabase/groups.sql */
+    Functions: {
+      create_group: { Args: { p_name: string; p_display_name: string }; Returns: string }
+      join_group: { Args: { p_code: string; p_display_name: string }; Returns: string }
+      set_member_role: { Args: { p_user: string; p_role: 'admin' | 'member' }; Returns: undefined }
+      remove_group_member: { Args: { p_user: string }; Returns: undefined }
+      leave_group: { Args: Record<PropertyKey, never>; Returns: undefined }
+      delete_group: { Args: Record<PropertyKey, never>; Returns: undefined }
+    }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }
   }

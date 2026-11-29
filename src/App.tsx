@@ -5,6 +5,7 @@ import { BudgetPage } from '@/modules/budget'
 import { CalendarPage } from '@/modules/calendar'
 import { ContactsPage } from '@/modules/contacts'
 import { DashboardPage } from '@/modules/dashboard'
+import { GroupPage, GroupProvider } from '@/modules/group'
 import { MenuPage } from '@/modules/menu'
 import { RecommendationsPage } from '@/modules/recommendations'
 import { ShoppingListPage } from '@/modules/shopping'
@@ -27,11 +28,19 @@ export default function App() {
           <Route path="registro" element={<SignUpPage />} />
           {/* Todo lo demás requiere sesión */}
           <Route element={<RequireAuth />}>
-            <Route element={<AppShell />}>
+            {/* El grupo (modo comunidad) se carga una vez y lo comparten todas las páginas */}
+            <Route
+              element={
+                <GroupProvider>
+                  <AppShell />
+                </GroupProvider>
+              }
+            >
               <Route index element={<DashboardPage />} />
               <Route path="calendario" element={<CalendarPage />} />
               <Route path="tareas" element={<TasksPage />} />
               <Route path="contactos" element={<ContactsPage />} />
+              <Route path="grupo" element={<GroupPage />} />
               <Route path="compras" element={<ShoppingListPage />} />
               <Route path="menu" element={<MenuPage />} />
               <Route path="presupuesto" element={<BudgetPage />} />

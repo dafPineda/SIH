@@ -10,6 +10,13 @@ export interface TaskInput {
   category: string
   /** "YYYY-MM-DD" o null si no tiene fecha límite. */
   due_date: string | null
+  /**
+   * Modo comunidad: solo se envían si la persona está en un grupo
+   * (así la app sigue funcionando aunque no se haya ejecutado groups.sql).
+   */
+  group_id?: string | null
+  /** Responsable; null = sin responsable. */
+  assigned_to?: string | null
 }
 
 export type TaskFilter = 'pending' | 'completed'

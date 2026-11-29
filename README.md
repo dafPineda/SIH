@@ -1,6 +1,6 @@
-# SIH App
+# Hestia
 
-> **Nombre temporal.** Para cambiarlo, edita `APP_NAME` en [src/config/app.ts](src/config/app.ts) y el `<title>` en [index.html](index.html).
+> El nombre está en `APP_NAME` ([src/config/app.ts](src/config/app.ts)) y en el `<title>` de [index.html](index.html). El logo está en [src/assets/hestia-logo.png](src/assets/hestia-logo.png) y el ícono de la pestaña en [public/favicon.png](public/favicon.png).
 
 Proyecto para el **Super Intelligence Hackathon (SIH)**.
 

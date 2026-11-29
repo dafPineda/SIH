@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { APP_NAME, APP_TAGLINE } from '@/config/app'
 import { NAVIGATION, type NavItem } from '@/config/navigation'
 import { cn } from '@/utils/cn'
+import { BrandLogo } from './BrandLogo'
 import { UserMenu } from './UserMenu'
 
 /**
@@ -15,7 +16,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col bg-teal-dark text-white">
       <div className="flex items-center gap-3 px-5 pt-6 pb-8">
-        <span aria-hidden className="size-9 shrink-0 rounded-control bg-white" />
+        <BrandLogo tile className="size-10" />
         <div className="min-w-0">
           <p className="truncate text-base leading-tight font-bold">{APP_NAME}</p>
           <p className="truncate text-xs text-white">{APP_TAGLINE}</p>

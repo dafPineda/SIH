@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router'
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { APP_NAME } from '@/config/app'
 import { cn } from '@/utils/cn'
@@ -41,7 +42,10 @@ export function AppShell() {
         >
           <Menu className="size-5" aria-hidden />
         </button>
-        <span className="font-bold">{APP_NAME}</span>
+        <span className="inline-flex items-center gap-2 font-bold">
+          <BrandLogo className="size-7" />
+          {APP_NAME}
+        </span>
       </header>
 
       {/* Panel deslizable (móvil / tablet) */}
